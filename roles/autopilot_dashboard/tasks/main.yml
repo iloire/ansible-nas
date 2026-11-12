@@ -1,0 +1,39 @@
+---
+# The life-assistant / trading / deals panel. Until 2026-11-12 this container
+# was started by hand (no labels, no role), so a reinstall would have lost it.
+- name: Start Autopilot Dashboard
+  block:
+    - name: Create Autopilot Dashboard Directory
+      ansible.builtin.file:
+        path: "{{ autopilot_dashboard_data_directory }}"
+        state: directory
+        owner: "{{ ansible_nas_user }}"
+        group: "{{ ansible_nas_user }}"
+
+    - name: Create Autopilot Dashboard Docker Container
+      community.docker.docker_container:
+        name: "{{ autopilot_dashboard_container_name }}"
+        image: "{{ autopilot_dashboard_image_name }}:{{ autopilot_dashboard_image_tag }}"
+        pull: true
+        volumes:
+          - "{{ autopilot_dashboard_data_directory }}:/usr/share/nginx/html:ro"
+        ports:
+          - "{{ autopilot_dashboard_port }}:80"
+        restart_policy: unless-stopped
+        memory: "{{ autopilot_dashboard_memory }}"
+        labels:
+          traefik.enable: "{{ autopilot_dashboard_available_externally | string }}"
+          traefik.http.routers.autopilot-dashboard.rule: "Host(`{{ autopilot_dashboard_hostname }}.{{ ansible_nas_domain }}`)"
+          traefik.http.routers.autopilot-dashboard.tls.certresolver: "letsencrypt"
+          traefik.http.routers.autopilot-dashboard.tls.domains[0].main: "{{ ansible_nas_domain }}"
+          traefik.http.routers.autopilot-dashboard.tls.domains[0].sans: "*.{{ ansible_nas_domain }}"
+          traefik.http.services.autopilot-dashboard.loadbalancer.server.port: "80"
+  when: autopilot_dashboard_enabled is true
+
+- name: Stop Autopilot Dashboard
+  block:
+    - name: Stop Autopilot Dashboard
+      community.docker.docker_container:
+        name: "{{ autopilot_dashboard_container_name }}"
+        state: absent
+  when: autopilot_dashboard_enabled is false

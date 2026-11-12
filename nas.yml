@@ -65,6 +65,10 @@
       tags:
         - audiobookshelf
 
+    - role: autopilot_dashboard
+      tags:
+        - autopilot_dashboard
+
     - role: bazarr
       tags:
         - bazarr

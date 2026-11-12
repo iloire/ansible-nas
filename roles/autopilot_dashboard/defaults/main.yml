@@ -1,0 +1,20 @@
+# enable or disable the application
+autopilot_dashboard_enabled: false
+autopilot_dashboard_available_externally: false
+
+# Static pages + feed.json pushed from the vault by autopilot_feed.py / watch.py
+# (rsync to peque:autopilot-dashboard/), so the folder lives in the user's home.
+autopilot_dashboard_data_directory: "/home/{{ ansible_nas_user }}/autopilot-dashboard"
+
+# network: https://<hostname>.<ansible_nas_domain>/ through Traefik; the plain
+# port stays for the wall tablet, which is bookmarked on it.
+autopilot_dashboard_hostname: "dashboard"
+autopilot_dashboard_port: "8787"
+
+# docker
+autopilot_dashboard_container_name: "autopilot-dashboard"
+autopilot_dashboard_image_name: "nginx"
+autopilot_dashboard_image_tag: "alpine"
+
+# specs
+autopilot_dashboard_memory: 64m
