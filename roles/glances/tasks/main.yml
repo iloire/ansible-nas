@@ -38,7 +38,7 @@
           homepage.group: Networking
           homepage.name: Glances
           homepage.icon: glances
-          homepage.href: "http://{{ hostvars[inventory_hostname]['ansible_default_ipv4']['address'] }}:{{ glances_port_one }}/"
+          homepage.href: "https://{{ glances_hostname }}.{{ hostvars[inventory_hostname]['ansible_nas_domain'] }}"
           homepage.description: Glances
   when: glances_enabled is true
 
