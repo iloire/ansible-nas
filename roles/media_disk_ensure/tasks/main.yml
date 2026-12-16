@@ -1,0 +1,35 @@
+---
+- name: Install media-disk-ensure
+  block:
+    - name: Install media-disk-ensure unit
+      ansible.builtin.template:
+        src: media-disk-ensure.service.j2
+        dest: /etc/systemd/system/media-disk-ensure.service
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Reload systemd for media-disk-ensure
+
+    - name: Reload systemd now
+      ansible.builtin.meta: flush_handlers
+
+    # Enabled for the next boot only: starting it now would just see the disk mounted.
+    - name: Enable media-disk-ensure at boot
+      ansible.builtin.systemd:
+        name: media-disk-ensure.service
+        enabled: true
+  when: media_disk_ensure_enabled is true
+
+- name: Remove media-disk-ensure
+  block:
+    - name: Disable media-disk-ensure
+      ansible.builtin.systemd:
+        name: media-disk-ensure.service
+        enabled: false
+      failed_when: false
+
+    - name: Remove media-disk-ensure unit
+      ansible.builtin.file:
+        path: /etc/systemd/system/media-disk-ensure.service
+        state: absent
+  when: media_disk_ensure_enabled is false

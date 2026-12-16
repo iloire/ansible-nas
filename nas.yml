@@ -245,6 +245,10 @@
       tags:
         - mealie
 
+    - role: media_disk_ensure
+      tags:
+        - media_disk_ensure
+
     - role: minecraft-bedrock-server
       tags:
         - minecraft-bedrock-server

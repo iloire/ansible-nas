@@ -1,0 +1,15 @@
+# {{ ansible_managed }}
+[Unit]
+Description=Mount {{ media_disk_ensure_mount_point }} even when its USB bridge comes up empty
+After=local-fs.target
+# Ordering only: if the disk is gone for good this unit fails and Docker still starts.
+Before=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart={{ media_disk_ensure_script }} {{ media_disk_ensure_mount_point }} {{ media_disk_ensure_usb_id }}
+TimeoutStartSec=6min
+
+[Install]
+WantedBy=multi-user.target

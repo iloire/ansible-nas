@@ -1,0 +1,3 @@
+- name: Reload systemd for media-disk-ensure
+  ansible.builtin.systemd:
+    daemon_reload: true

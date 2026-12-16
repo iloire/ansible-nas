@@ -1,0 +1,13 @@
+# Boot-time guard for a USB data disk whose enclosure can come up without the
+# drive (peque, 2026-12-16): a root oneshot runs ~/dotfiles/bin/media-disk-ensure
+# before Docker, so containers never start on the empty mount point.
+media_disk_ensure_enabled: false
+
+# The fstab mount point (the entry itself stays as it is, by UUID, nofail).
+media_disk_ensure_mount_point: /mnt/external-disk1
+
+# vendor:product of the enclosure's USB bridge, from `lsusb`.
+media_disk_ensure_usb_id: "1234:5678"
+
+# The script lives in dotfiles, deployed by ansible-recipes; see CLAUDE.md.
+media_disk_ensure_script: "/home/{{ ansible_nas_user }}/dotfiles/bin/media-disk-ensure"
